@@ -1,0 +1,3321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#16a34a">
+
+<title>AnimalHub — Data Hewan & Mini Games</title>
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #16a34a;
+    --primary-dark: #15803d;
+    --primary-light: #dcfce7;
+    --bg: #f3f4f6;
+    --card: #ffffff;
+    --text: #111827;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --blue: #3b82f6;
+    --purple: #8b5cf6;
+    --sidebar: #052e16;
+    --shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+
+body.dark {
+    --bg: #111827;
+    --card: #1f2937;
+    --text: #f9fafb;
+    --muted: #9ca3af;
+    --border: #374151;
+    --sidebar: #020617;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: .3s;
+}
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 260px;
+    height: 100vh;
+    background: var(--sidebar);
+    color: white;
+    padding: 25px 15px;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    margin-bottom: 25px;
+}
+
+.logo-icon {
+    width: 45px;
+    height: 45px;
+    background: var(--primary);
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+}
+
+.logo h2 {
+    font-size: 21px;
+}
+
+.logo small {
+    color: #86efac;
+}
+
+.menu-title {
+    color: #86efac;
+    font-size: 11px;
+    margin: 20px 10px 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nav-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px;
+    margin: 4px 0;
+    border: none;
+    background: transparent;
+    color: #d1fae5;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: #166534;
+    color: white;
+}
+
+.nav-item span:first-child {
+    font-size: 20px;
+    width: 25px;
+}
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.main {
+    margin-left: 260px;
+    min-height: 100vh;
+}
+
+.topbar {
+    height: 75px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    position: sticky;
+    top: 0;
+    z-index: 500;
+}
+
+.mobile-menu {
+    display: none;
+}
+
+.top-left h1 {
+    font-size: 22px;
+}
+
+.top-left p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icon-btn {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 10px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#22c55e,#15803d);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-weight: bold;
+}
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.content {
+    padding: 30px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+    animation: fade .25s ease;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h2 {
+    font-size: 28px;
+    margin-bottom: 7px;
+}
+
+.page-header p {
+    color: var(--muted);
+}
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    padding: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-info span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stat-info h3 {
+    font-size: 30px;
+    margin-top: 6px;
+}
+
+.stat-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.green {
+    background: #dcfce7;
+}
+
+.blue {
+    background: #dbeafe;
+}
+
+.yellow {
+    background: #fef3c7;
+}
+
+.purple {
+    background: #ede9fe;
+}
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.panel {
+    padding: 22px;
+}
+
+.panel-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.panel-title h3 {
+    font-size: 18px;
+}
+
+.panel-title small {
+    color: var(--muted);
+}
+
+/* =========================================================
+   CHART
+========================================================= */
+
+.chart {
+    height: 230px;
+    display: flex;
+    align-items: end;
+    gap: 15px;
+    padding-top: 20px;
+}
+
+.bar {
+    flex: 1;
+    background: linear-gradient(to top,#16a34a,#86efac);
+    border-radius: 7px 7px 0 0;
+    position: relative;
+    min-height: 20px;
+}
+
+.bar span {
+    position: absolute;
+    top: -25px;
+    width: 100%;
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.bar label {
+    position: absolute;
+    bottom: -25px;
+    width: 100%;
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.toolbar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.input,
+.select,
+textarea {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 12px 14px;
+    outline: none;
+}
+
+.input:focus,
+.select:focus,
+textarea:focus {
+    border-color: var(--primary);
+}
+
+.search {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.btn {
+    border: none;
+    padding: 11px 16px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-danger {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.btn-warning {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.btn-blue {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.btn-secondary {
+    background: var(--border);
+    color: var(--text);
+}
+
+/* =========================================================
+   ANIMAL CARDS
+========================================================= */
+
+.animal-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.animal-card {
+    overflow: hidden;
+    transition: .25s;
+}
+
+.animal-card:hover {
+    transform: translateY(-5px);
+}
+
+.animal-image {
+    height: 190px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.animal-body {
+    padding: 18px;
+}
+
+.animal-head {
+    display: flex;
+    justify-content: space-between;
+}
+
+.animal-head h3 {
+    color: var(--primary);
+}
+
+.favorite {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 22px;
+}
+
+.animal-body p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 7px 0;
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: var(--primary-light);
+    color: #166534;
+    font-size: 11px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    color: var(--muted);
+    background: rgba(0,0,0,.02);
+}
+
+td img {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 3000;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    background: var(--card);
+    color: var(--text);
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 18px;
+    padding: 25px;
+}
+
+.modal-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.close {
+    border: none;
+    background: none;
+    font-size: 25px;
+    cursor: pointer;
+    color: var(--text);
+}
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.form-group .input,
+.form-group .select,
+.form-group textarea {
+    width: 100%;
+}
+
+/* =========================================================
+   QUIZ
+========================================================= */
+
+.quiz {
+    max-width: 750px;
+    margin: auto;
+    padding: 30px;
+}
+
+.quiz-animal {
+    text-align: center;
+    font-size: 110px;
+    margin: 20px;
+}
+
+.quiz-question {
+    text-align: center;
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.option {
+    padding: 16px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.option:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.option.correct {
+    background: #22c55e;
+    color: white;
+}
+
+.option.wrong {
+    background: #ef4444;
+    color: white;
+}
+
+/* =========================================================
+   CATCH GAME
+========================================================= */
+
+.game-box {
+    height: 500px;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(#7dd3fc 0 65%, #4ade80 65%);
+    border-radius: 18px;
+    border: 4px solid #166534;
+}
+
+.cloud {
+    position: absolute;
+    font-size: 45px;
+}
+
+.game-animal {
+    position: absolute;
+    font-size: 50px;
+    cursor: pointer;
+    user-select: none;
+    animation: animalMove 2s infinite alternate ease-in-out;
+}
+
+@keyframes animalMove {
+    from {
+        transform: translateY(-5px);
+    }
+    to {
+        transform: translateY(10px);
+    }
+}
+
+.game-score {
+    display: flex;
+    justify-content: space-between;
+    background: var(--card);
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+}
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+.progress {
+    width: 100%;
+    height: 12px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: .4s;
+}
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    background: #111827;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    z-index: 5000;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: .3s;
+}
+
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* =========================================================
+   EMPTY
+========================================================= */
+
+.empty {
+    padding: 50px;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1100px) {
+
+    .stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .animal-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .grid-3 {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width:800px) {
+
+    .sidebar {
+        transform: translateX(-100%);
+        transition: .3s;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .topbar {
+        padding: 0 15px;
+    }
+
+    .content {
+        padding: 18px;
+    }
+
+    .grid-2,
+    .grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .animal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile {
+        display: none;
+    }
+}
+
+@media(max-width:500px) {
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .quiz-options {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .top-left h1 {
+        font-size: 17px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- ======================================================
+     SIDEBAR
+====================================================== -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">🐾</div>
+        <div>
+            <h2>AnimalHub</h2>
+            <small>Animal Database</small>
+        </div>
+    </div>
+
+
+    <div class="menu-title">Utama</div>
+
+    <button class="nav-item active" onclick="showPage('dashboard',this)">
+        <span>📊</span>
+        Dashboard
+    </button>
+
+    <button class="nav-item" onclick="showPage('animals',this)">
+        <span>🐾</span>
+        Data Hewan
+    </button>
+
+    <button class="nav-item" onclick="showPage('table',this)">
+        <span>📋</span>
+        Tabel Data
+    </button>
+
+    <div class="menu-title">Interaktif</div>
+
+    <button class="nav-item" onclick="showPage('quiz',this)">
+        <span>🧠</span>
+        Quiz Hewan
+    </button>
+
+    <button class="nav-item" onclick="showPage('game',this)">
+        <span>🎮</span>
+        Mini Game
+    </button>
+
+    <button class="nav-item" onclick="showPage('calculator',this)">
+        <span>🧮</span>
+        Kalkulator Usia
+    </button>
+
+    <div class="menu-title">Data</div>
+
+    <button class="nav-item" onclick="showPage('add',this)">
+        <span>➕</span>
+        Tambah Hewan
+    </button>
+
+    <button class="nav-item" onclick="exportCSV()">
+        <span>📥</span>
+        Export CSV
+    </button>
+
+    <button class="nav-item" onclick="showPage('settings',this)">
+        <span>⚙️</span>
+        Pengaturan
+    </button>
+
+</aside>
+
+
+<!-- ======================================================
+     MAIN
+====================================================== -->
+
+<div class="main">
+
+    <header class="topbar">
+
+        <div class="top-left">
+
+            <button
+                class="icon-btn mobile-menu"
+                onclick="toggleSidebar()">
+                ☰
+            </button>
+
+            <h1 id="pageTitle">Dashboard</h1>
+
+            <p id="clock">00:00:00</p>
+
+        </div>
+
+
+        <div class="top-actions">
+
+            <button
+                class="icon-btn"
+                onclick="toggleDark()"
+                title="Mode Gelap">
+                🌙
+            </button>
+
+            <button
+                class="icon-btn"
+                onclick="showToast('Tidak ada notifikasi baru 🔔')">
+                🔔
+            </button>
+
+
+            <div class="profile">
+
+                <div class="avatar">
+                    A
+                </div>
+
+                <div>
+                    <strong>Admin</strong>
+                    <small style="display:block;color:var(--muted)">
+                        Administrator
+                    </small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main class="content">
+
+
+<!-- ======================================================
+     DASHBOARD
+====================================================== -->
+
+<section class="page active" id="dashboard">
+
+    <div class="page-header">
+        <h2>Dashboard 🐾</h2>
+        <p>Selamat datang di pusat data hewan AnimalHub.</p>
+    </div>
+
+
+    <div class="stats">
+
+        <div class="card stat">
+
+            <div class="stat-info">
+                <span>Total Hewan</span>
+                <h3 id="totalAnimals">0</h3>
+            </div>
+
+            <div class="stat-icon green">
+                🐾
+            </div>
+
+        </div>
+
+
+        <div class="card stat">
+
+            <div class="stat-info">
+                <span>Mamalia</span>
+                <h3 id="totalMamalia">0</h3>
+            </div>
+
+            <div class="stat-icon blue">
+                🦁
+            </div>
+
+        </div>
+
+
+        <div class="card stat">
+
+            <div class="stat-info">
+                <span>Reptil</span>
+                <h3 id="totalReptil">0</h3>
+            </div>
+
+            <div class="stat-icon yellow">
+                🐊
+            </div>
+
+        </div>
+
+
+        <div class="card stat">
+
+            <div class="stat-info">
+                <span>Favorit</span>
+                <h3 id="totalFavorite">0</h3>
+            </div>
+
+            <div class="stat-icon purple">
+                ❤️
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="grid-2">
+
+        <div class="card panel">
+
+            <div class="panel-title">
+                <h3>Distribusi Hewan</h3>
+                <small>Data saat ini</small>
+            </div>
+
+            <div class="chart">
+
+                <div class="bar" id="barMamalia" style="height:70%">
+                    <span id="chartMamalia">0</span>
+                    <label>Mamalia</label>
+                </div>
+
+                <div class="bar" id="barReptil" style="height:40%">
+                    <span id="chartReptil">0</span>
+                    <label>Reptil</label>
+                </div>
+
+                <div class="bar" id="barBurung" style="height:50%">
+                    <span id="chartBurung">0</span>
+                    <label>Burung</label>
+                </div>
+
+                <div class="bar" id="barIkan" style="height:30%">
+                    <span id="chartIkan">0</span>
+                    <label>Ikan</label>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="card panel">
+
+            <div class="panel-title">
+                <h3>Aktivitas</h3>
+                <small>Ringkasan</small>
+            </div>
+
+
+            <div style="line-height:2.4">
+
+                <p>🐾 Database aktif</p>
+
+                <p>🎮 Game terbaik:
+                    <strong id="highScore">0</strong>
+                </p>
+
+                <p>❤️ Hewan favorit:
+                    <strong id="favoriteName">Belum ada</strong>
+                </p>
+
+                <p>💾 Penyimpanan:
+                    <strong>LocalStorage</strong>
+                </p>
+
+                <p>🟢 Status:
+                    <strong style="color:#16a34a">
+                        Online
+                    </strong>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     ANIMALS
+====================================================== -->
+
+<section class="page" id="animals">
+
+    <div class="page-header">
+
+        <h2>🐾 Data Hewan</h2>
+
+        <p>
+            Cari dan jelajahi koleksi hewan.
+        </p>
+
+    </div>
+
+
+    <div class="toolbar">
+
+        <input
+            class="input search"
+            id="animalSearch"
+            placeholder="🔍 Cari nama hewan..."
+            oninput="renderAnimals()">
+
+
+        <select
+            class="select"
+            id="animalFilter"
+            onchange="renderAnimals()">
+
+            <option value="all">
+                Semua kategori
+            </option>
+
+            <option value="Mamalia">
+                Mamalia
+            </option>
+
+            <option value="Reptil">
+                Reptil
+            </option>
+
+            <option value="Burung">
+                Burung
+            </option>
+
+            <option value="Ikan">
+                Ikan
+            </option>
+
+        </select>
+
+
+        <button
+            class="btn btn-primary"
+            onclick="showPage('add')">
+
+            + Tambah Hewan
+
+        </button>
+
+    </div>
+
+
+    <div
+        class="animal-grid"
+        id="animalGrid">
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     TABLE
+====================================================== -->
+
+<section class="page" id="table">
+
+    <div class="page-header">
+
+        <h2>📋 Tabel Data</h2>
+
+        <p>
+            Kelola semua data hewan.
+        </p>
+
+    </div>
+
+
+    <div class="card table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Foto</th>
+                    <th>Nama</th>
+                    <th>Ilmiah</th>
+                    <th>Kategori</th>
+                    <th>Habitat</th>
+                    <th>Makanan</th>
+                    <th>Aksi</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody id="animalTable">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     QUIZ
+====================================================== -->
+
+<section class="page" id="quiz">
+
+    <div class="page-header">
+
+        <h2>🧠 Quiz Hewan</h2>
+
+        <p>
+            Uji pengetahuanmu tentang dunia hewan.
+        </p>
+
+    </div>
+
+
+    <div class="card quiz">
+
+        <div style="display:flex;justify-content:space-between">
+
+            <strong>
+                Soal <span id="quizNumber">1</span>/10
+            </strong>
+
+            <strong>
+                Skor: <span id="quizScore">0</span>
+            </strong>
+
+        </div>
+
+
+        <div class="progress" style="margin-top:15px">
+
+            <div
+                class="progress-bar"
+                id="quizProgress">
+            </div>
+
+        </div>
+
+
+        <div
+            class="quiz-animal"
+            id="quizAnimal">
+            🐯
+        </div>
+
+
+        <div
+            class="quiz-question"
+            id="quizQuestion">
+
+            Hewan apakah ini?
+
+        </div>
+
+
+        <div
+            class="quiz-options"
+            id="quizOptions">
+        </div>
+
+
+        <div
+            id="quizMessage"
+            style="text-align:center;margin-top:20px;font-weight:bold">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     MINI GAME
+====================================================== -->
+
+<section class="page" id="game">
+
+    <div class="page-header">
+
+        <h2>🎮 Tangkap Hewan</h2>
+
+        <p>
+            Klik hewan sebanyak mungkin dalam 30 detik!
+        </p>
+
+    </div>
+
+
+    <div class="game-score">
+
+        <strong>
+            🎯 Skor: <span id="gameScore">0</span>
+        </strong>
+
+        <strong>
+            ⏱️ Waktu: <span id="gameTime">30</span>
+        </strong>
+
+        <button
+            class="btn btn-primary"
+            onclick="startGame()">
+
+            Mulai Game
+
+        </button>
+
+    </div>
+
+
+    <div
+        class="game-box"
+        id="gameBox">
+
+        <div class="cloud" style="left:10%;top:10%">
+            ☁️
+        </div>
+
+        <div class="cloud" style="right:15%;top:20%">
+            ☁️
+        </div>
+
+        <div
+            id="gameAnimal"
+            class="game-animal"
+            style="display:none">
+            🐯
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     CALCULATOR
+====================================================== -->
+
+<section class="page" id="calculator">
+
+    <div class="page-header">
+
+        <h2>🧮 Kalkulator Usia Hewan</h2>
+
+        <p>
+            Perkirakan usia hewan dalam tahun manusia.
+        </p>
+
+    </div>
+
+
+    <div class="card panel" style="max-width:600px">
+
+        <div class="form-group">
+
+            <label>
+                Jenis Hewan
+            </label>
+
+            <select
+                class="select"
+                id="calcAnimal"
+                style="width:100%">
+
+                <option value="dog">
+                    🐶 Anjing
+                </option>
+
+                <option value="cat">
+                    🐱 Kucing
+                </option>
+
+                <option value="rabbit">
+                    🐰 Kelinci
+                </option>
+
+                <option value="horse">
+                    🐴 Kuda
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Usia Hewan
+            </label>
+
+            <input
+                class="input"
+                type="number"
+                id="animalAge"
+                min="1"
+                placeholder="Masukkan usia">
+
+        </div>
+
+
+        <button
+            class="btn btn-primary"
+            onclick="calculateAge()">
+
+            Hitung Usia
+
+        </button>
+
+
+        <div
+            id="calcResult"
+            style="margin-top:25px;font-size:20px;font-weight:bold">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     ADD
+====================================================== -->
+
+<section class="page" id="add">
+
+    <div class="page-header">
+
+        <h2>➕ Tambah Hewan</h2>
+
+        <p>
+            Tambahkan data hewan baru ke database.
+        </p>
+
+    </div>
+
+
+    <div class="card panel">
+
+        <form onsubmit="saveAnimal(event)">
+
+            <input
+                type="hidden"
+                id="editId">
+
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>
+                        Nama Hewan
+                    </label>
+
+                    <input
+                        class="input"
+                        id="formName"
+                        required
+                        placeholder="Contoh: Kucing">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Nama Ilmiah
+                    </label>
+
+                    <input
+                        class="input"
+                        id="formScientific"
+                        required
+                        placeholder="Contoh: Felis catus">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Kategori
+                    </label>
+
+                    <select
+                        class="select"
+                        id="formCategory"
+                        required>
+
+                        <option value="">
+                            Pilih kategori
+                        </option>
+
+                        <option>
+                            Mamalia
+                        </option>
+
+                        <option>
+                            Reptil
+                        </option>
+
+                        <option>
+                            Burung
+                        </option>
+
+                        <option>
+                            Ikan
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Habitat
+                    </label>
+
+                    <input
+                        class="input"
+                        id="formHabitat"
+                        required
+                        placeholder="Contoh: Hutan">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Makanan
+                    </label>
+
+                    <input
+                        class="input"
+                        id="formFood"
+                        required
+                        placeholder="Contoh: Daging">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Emoji
+                    </label>
+
+                    <input
+                        class="input"
+                        id="formEmoji"
+                        placeholder="🐱">
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>
+                        URL Gambar
+                    </label>
+
+                    <input
+                        class="input"
+                        id="formImage"
+                        placeholder="https://...">
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>
+                        Deskripsi
+                    </label>
+
+                    <textarea
+                        id="formDescription"
+                        rows="5"
+                        placeholder="Deskripsi hewan...">
+                    </textarea>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="btn btn-primary"
+                type="submit">
+
+                💾 Simpan Data
+
+            </button>
+
+
+            <button
+                class="btn btn-secondary"
+                type="button"
+                onclick="resetForm()">
+
+                Reset
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     SETTINGS
+====================================================== -->
+
+<section class="page" id="settings">
+
+    <div class="page-header">
+
+        <h2>⚙️ Pengaturan</h2>
+
+        <p>
+            Kelola tampilan dan database.
+        </p>
+
+    </div>
+
+
+    <div class="grid-2">
+
+        <div class="card panel">
+
+            <h3>Tampilan</h3>
+
+            <br>
+
+            <button
+                class="btn btn-primary"
+                onclick="toggleDark()">
+
+                🌙 Toggle Dark Mode
+
+            </button>
+
+        </div>
+
+
+        <div class="card panel">
+
+            <h3>Database</h3>
+
+            <br>
+
+            <button
+                class="btn btn-blue"
+                onclick="exportJSON()">
+
+                📤 Export JSON
+
+            </button>
+
+            <br><br>
+
+            <button
+                class="btn btn-danger"
+                onclick="resetDatabase()">
+
+                🗑️ Reset Database
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    </main>
+
+</div>
+
+
+<!-- ======================================================
+     DETAIL MODAL
+====================================================== -->
+
+<div class="modal" id="detailModal">
+
+    <div class="modal-box">
+
+        <div class="modal-head">
+
+            <h2 id="modalTitle">
+                Detail Hewan
+            </h2>
+
+            <button
+                class="close"
+                onclick="closeModal()">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <img
+            id="modalImage"
+            style="
+                width:100%;
+                height:250px;
+                object-fit:cover;
+                border-radius:12px;
+                margin-bottom:20px;
+            ">
+
+
+        <h2 id="modalAnimalName"></h2>
+
+        <p style="color:var(--muted);margin:5px 0 20px">
+            <i id="modalScientific"></i>
+        </p>
+
+
+        <p>
+            <strong>Kategori:</strong>
+            <span id="modalCategory"></span>
+        </p>
+
+        <p>
+            <strong>Habitat:</strong>
+            <span id="modalHabitat"></span>
+        </p>
+
+        <p>
+            <strong>Makanan:</strong>
+            <span id="modalFood"></span>
+        </p>
+
+        <p style="margin-top:20px">
+            <strong>Deskripsi:</strong>
+        </p>
+
+        <p
+            id="modalDescription"
+            style="color:var(--muted);margin-top:7px">
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div
+    class="toast"
+    id="toast">
+</div>
+
+
+<script>
+
+/* =========================================================
+   DATABASE
+========================================================= */
+
+const defaultAnimals = [
+
+    {
+        id: 1,
+        name: "Harimau",
+        scientific: "Panthera tigris",
+        category: "Mamalia",
+        habitat: "Hutan",
+        food: "Daging",
+        emoji: "🐯",
+        image: "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=900&q=80",
+        description: "Harimau merupakan predator besar yang hidup di berbagai habitat hutan.",
+        favorite: false
+    },
+
+    {
+        id: 2,
+        name: "Gajah",
+        scientific: "Elephas maximus",
+        category: "Mamalia",
+        habitat: "Hutan",
+        food: "Tumbuhan",
+        emoji: "🐘",
+        image: "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=900&q=80",
+        description: "Gajah merupakan mamalia darat besar dengan belalai dan gading.",
+        favorite: false
+    },
+
+    {
+        id: 3,
+        name: "Singa",
+        scientific: "Panthera leo",
+        category: "Mamalia",
+        habitat: "Sabana",
+        food: "Daging",
+        emoji: "🦁",
+        image: "https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=900&q=80",
+        description: "Singa dikenal sebagai salah satu predator utama di padang rumput Afrika.",
+        favorite: false
+    },
+
+    {
+        id: 4,
+        name: "Komodo",
+        scientific: "Varanus komodoensis",
+        category: "Reptil",
+        habitat: "Pulau",
+        food: "Daging",
+        emoji: "🦎",
+        image: "https://images.unsplash.com/photo-1531386151447-fd76ad50012f?auto=format&fit=crop&w=900&q=80",
+        description: "Komodo adalah kadal terbesar yang masih hidup dan merupakan hewan endemik Indonesia.",
+        favorite: false
+    },
+
+    {
+        id: 5,
+        name: "Jerapah",
+        scientific: "Giraffa camelopardalis",
+        category: "Mamalia",
+        habitat: "Sabana",
+        food: "Daun",
+        emoji: "🦒",
+        image: "https://images.unsplash.com/photo-1547721064-da6cfb341d50?auto=format&fit=crop&w=900&q=80",
+        description: "Jerapah memiliki leher panjang yang membantu menjangkau daun di pohon.",
+        favorite: false
+    },
+
+    {
+        id: 6,
+        name: "Panda",
+        scientific: "Ailuropoda melanoleuca",
+        category: "Mamalia",
+        habitat: "Pegunungan",
+        food: "Bambu",
+        emoji: "🐼",
+        image: "https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?auto=format&fit=crop&w=900&q=80",
+        description: "Panda merupakan mamalia yang terkenal dengan warna hitam putih dan makanan utamanya berupa bambu.",
+        favorite: false
+    },
+
+    {
+        id: 7,
+        name: "Elang",
+        scientific: "Aquila",
+        category: "Burung",
+        habitat: "Pegunungan",
+        food: "Daging",
+        emoji: "🦅",
+        image: "https://images.unsplash.com/photo-1470114716159-e389f8712fda?auto=format&fit=crop&w=900&q=80",
+        description: "Elang merupakan burung pemangsa dengan penglihatan dan kemampuan terbang yang sangat baik.",
+        favorite: false
+    },
+
+    {
+        id: 8,
+        name: "Lumba-lumba",
+        scientific: "Delphinidae",
+        category: "Ikan",
+        habitat: "Laut",
+        food: "Ikan",
+        emoji: "🐬",
+        image: "https://images.unsplash.com/photo-1607153333879-c174d265f1d2?auto=format&fit=crop&w=900&q=80",
+        description: "Lumba-lumba merupakan mamalia laut yang terkenal cerdas dan hidup berkelompok.",
+        favorite: false
+    },
+
+    {
+        id: 9,
+        name: "Buaya",
+        scientific: "Crocodylidae",
+        category: "Reptil",
+        habitat: "Sungai",
+        food: "Daging",
+        emoji: "🐊",
+        image: "https://images.unsplash.com/photo-1557008075-7f2c5efa4cfd?auto=format&fit=crop&w=900&q=80",
+        description: "Buaya adalah reptil semiakuatik dengan rahang kuat.",
+        favorite: false
+    },
+
+    {
+        id: 10,
+        name: "Kupu-kupu",
+        scientific: "Lepidoptera",
+        category: "Serangga",
+        habitat: "Taman",
+        food: "Nektar",
+        emoji: "🦋",
+        image: "https://images.unsplash.com/photo-1452570053594-1b985d6ea890?auto=format&fit=crop&w=900&q=80",
+        description: "Kupu-kupu mengalami metamorfosis lengkap dari telur hingga dewasa.",
+        favorite: false
+    }
+
+];
+
+
+let animals =
+    JSON.parse(localStorage.getItem("animalHubData"))
+    || defaultAnimals;
+
+
+/* =========================================================
+   PAGE NAVIGATION
+========================================================= */
+
+const titles = {
+
+    dashboard: "Dashboard",
+    animals: "Data Hewan",
+    table: "Tabel Data",
+    quiz: "Quiz Hewan",
+    game: "Mini Game",
+    calculator: "Kalkulator Usia",
+    add: "Tambah Hewan",
+    settings: "Pengaturan"
+
+};
+
+
+function showPage(page, button) {
+
+    document.querySelectorAll(".page")
+        .forEach(p => p.classList.remove("active"));
+
+    const target =
+        document.getElementById(page);
+
+    if (!target) return;
+
+    target.classList.add("active");
+
+
+    document.querySelectorAll(".nav-item")
+        .forEach(n => n.classList.remove("active"));
+
+    if (button) {
+        button.classList.add("active");
+    }
+
+
+    document.getElementById("pageTitle")
+        .textContent =
+        titles[page] || page;
+
+
+    document.getElementById("sidebar")
+        .classList.remove("open");
+
+
+    if (page === "animals") {
+        renderAnimals();
+    }
+
+    if (page === "table") {
+        renderTable();
+    }
+
+    if (page === "quiz") {
+        startQuiz();
+    }
+
+    updateDashboard();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+function toggleSidebar() {
+
+    document.getElementById("sidebar")
+        .classList.toggle("open");
+
+}
+
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+function toggleDark() {
+
+    document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+        "animalHubDark",
+        document.body.classList.contains("dark")
+    );
+
+}
+
+
+/* =========================================================
+   SAVE DATABASE
+========================================================= */
+
+function saveDatabase() {
+
+    localStorage.setItem(
+        "animalHubData",
+        JSON.stringify(animals)
+    );
+
+}
+
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+function updateDashboard() {
+
+    const total =
+        animals.length;
+
+    const mamalia =
+        animals.filter(
+            a => a.category === "Mamalia"
+        ).length;
+
+    const reptil =
+        animals.filter(
+            a => a.category === "Reptil"
+        ).length;
+
+    const burung =
+        animals.filter(
+            a => a.category === "Burung"
+        ).length;
+
+    const ikan =
+        animals.filter(
+            a => a.category === "Ikan"
+        ).length;
+
+    const favorite =
+        animals.filter(a => a.favorite).length;
+
+
+    document.getElementById("totalAnimals")
+        .textContent = total;
+
+    document.getElementById("totalMamalia")
+        .textContent = mamalia;
+
+    document.getElementById("totalReptil")
+        .textContent = reptil;
+
+    document.getElementById("totalFavorite")
+        .textContent = favorite;
+
+
+    document.getElementById("chartMamalia")
+        .textContent = mamalia;
+
+    document.getElementById("chartReptil")
+        .textContent = reptil;
+
+    document.getElementById("chartBurung")
+        .textContent = burung;
+
+    document.getElementById("chartIkan")
+        .textContent = ikan;
+
+
+    setBar("barMamalia",mamalia,total);
+    setBar("barReptil",reptil,total);
+    setBar("barBurung",burung,total);
+    setBar("barIkan",ikan,total);
+
+
+    const fav =
+        animals.find(a => a.favorite);
+
+    document.getElementById("favoriteName")
+        .textContent =
+        fav ? fav.name : "Belum ada";
+
+
+    document.getElementById("highScore")
+        .textContent =
+        localStorage.getItem("animalHighScore") || 0;
+
+}
+
+
+function setBar(id,value,total) {
+
+    const percent =
+        total ? Math.max(10,(value/total)*100) : 10;
+
+    document.getElementById(id)
+        .style.height =
+        percent + "%";
+
+}
+
+
+/* =========================================================
+   RENDER ANIMAL CARDS
+========================================================= */
+
+function renderAnimals() {
+
+    const grid =
+        document.getElementById("animalGrid");
+
+    const search =
+        document.getElementById("animalSearch")
+        .value
+        .toLowerCase();
+
+    const filter =
+        document.getElementById("animalFilter")
+        .value;
+
+
+    const filtered =
+        animals.filter(animal => {
+
+            const matchesSearch =
+                animal.name
+                .toLowerCase()
+                .includes(search);
+
+            const matchesFilter =
+                filter === "all"
+                || animal.category === filter;
+
+            return matchesSearch && matchesFilter;
+
+        });
+
+
+    if (filtered.length === 0) {
+
+        grid.innerHTML = `
+            <div class="card empty">
+                🔍<br><br>
+                Data hewan tidak ditemukan.
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    grid.innerHTML =
+        filtered.map(animal => `
+
+        <div class="card animal-card">
+
+            <img
+                class="animal-image"
+                src="${animal.image}"
+                alt="${animal.name}"
+                onerror="this.src='https://via.placeholder.com/800x500?text=${animal.name}'">
+
+            <div class="animal-body">
+
+                <div class="animal-head">
+
+                    <h3>
+                        ${animal.emoji}
+                        ${animal.name}
+                    </h3>
+
+                    <button
+                        class="favorite"
+                        onclick="toggleFavorite(${animal.id})">
+
+                        ${animal.favorite ? "❤️" : "🤍"}
+
+                    </button>
+
+                </div>
+
+
+                <p>
+                    <i>${animal.scientific}</i>
+                </p>
+
+                <p>
+                    🌎 ${animal.habitat}
+                </p>
+
+                <p>
+                    🍖 ${animal.food}
+                </p>
+
+                <span class="badge">
+                    ${animal.category}
+                </span>
+
+                <br><br>
+
+                <button
+                    class="btn btn-primary"
+                    onclick="showDetail(${animal.id})">
+
+                    Lihat Detail
+
+                </button>
+
+            </div>
+
+        </div>
+
+    `).join("");
+
+}
+
+
+/* =========================================================
+   FAVORITE
+========================================================= */
+
+function toggleFavorite(id) {
+
+    const animal =
+        animals.find(a => a.id === id);
+
+    if (!animal) return;
+
+    animal.favorite =
+        !animal.favorite;
+
+    saveDatabase();
+
+    renderAnimals();
+
+    updateDashboard();
+
+    showToast(
+        animal.favorite
+        ? "❤️ Ditambahkan ke favorit"
+        : "🤍 Dihapus dari favorit"
+    );
+
+}
+
+
+/* =========================================================
+   DETAIL
+========================================================= */
+
+function showDetail(id) {
+
+    const animal =
+        animals.find(a => a.id === id);
+
+    if (!animal) return;
+
+
+    document.getElementById("modalTitle")
+        .textContent =
+        animal.emoji + " Detail Hewan";
+
+
+    document.getElementById("modalAnimalName")
+        .textContent =
+        animal.name;
+
+
+    document.getElementById("modalScientific")
+        .textContent =
+        animal.scientific;
+
+
+    document.getElementById("modalCategory")
+        .textContent =
+        animal.category;
+
+
+    document.getElementById("modalHabitat")
+        .textContent =
+        animal.habitat;
+
+
+    document.getElementById("modalFood")
+        .textContent =
+        animal.food;
+
+
+    document.getElementById("modalDescription")
+        .textContent =
+        animal.description;
+
+
+    document.getElementById("modalImage")
+        .src =
+        animal.image;
+
+
+    document.getElementById("detailModal")
+        .classList.add("show");
+
+}
+
+
+function closeModal() {
+
+    document.getElementById("detailModal")
+        .classList.remove("show");
+
+}
+
+
+document.getElementById("detailModal")
+    .addEventListener("click", function(e) {
+
+        if (e.target === this) {
+            closeModal();
+        }
+
+    });
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+function renderTable() {
+
+    const tbody =
+        document.getElementById("animalTable");
+
+
+    tbody.innerHTML =
+        animals.map(animal => `
+
+        <tr>
+
+            <td>
+                <img
+                    src="${animal.image}"
+                    alt="${animal.name}">
+            </td>
+
+            <td>
+                <strong>
+                    ${animal.emoji}
+                    ${animal.name}
+                </strong>
+            </td>
+
+            <td>
+                <i>${animal.scientific}</i>
+            </td>
+
+            <td>
+                <span class="badge">
+                    ${animal.category}
+                </span>
+            </td>
+
+            <td>
+                ${animal.habitat}
+            </td>
+
+            <td>
+                ${animal.food}
+            </td>
+
+            <td>
+
+                <button
+                    class="btn btn-blue"
+                    onclick="editAnimal(${animal.id})">
+                    Edit
+                </button>
+
+                <button
+                    class="btn btn-danger"
+                    onclick="deleteAnimal(${animal.id})">
+                    Hapus
+                </button>
+
+            </td>
+
+        </tr>
+
+    `).join("");
+
+}
+
+
+/* =========================================================
+   DELETE
+========================================================= */
+
+function deleteAnimal(id) {
+
+    const animal =
+        animals.find(a => a.id === id);
+
+    if (!animal) return;
+
+
+    if (
+        !confirm(
+            `Hapus data ${animal.name}?`
+        )
+    ) return;
+
+
+    animals =
+        animals.filter(
+            a => a.id !== id
+        );
+
+
+    saveDatabase();
+
+    renderTable();
+    renderAnimals();
+    updateDashboard();
+
+    showToast("🗑️ Data berhasil dihapus");
+
+}
+
+
+/* =========================================================
+   EDIT
+========================================================= */
+
+function editAnimal(id) {
+
+    const animal =
+        animals.find(a => a.id === id);
+
+    if (!animal) return;
+
+
+    document.getElementById("editId")
+        .value = animal.id;
+
+    document.getElementById("formName")
+        .value = animal.name;
+
+    document.getElementById("formScientific")
+        .value = animal.scientific;
+
+    document.getElementById("formCategory")
+        .value = animal.category;
+
+    document.getElementById("formHabitat")
+        .value = animal.habitat;
+
+    document.getElementById("formFood")
+        .value = animal.food;
+
+    document.getElementById("formEmoji")
+        .value = animal.emoji;
+
+    document.getElementById("formImage")
+        .value = animal.image;
+
+    document.getElementById("formDescription")
+        .value = animal.description;
+
+
+    showPage("add");
+
+    showToast(
+        "✏️ Mode edit aktif"
+    );
+
+}
+
+
+/* =========================================================
+   SAVE ANIMAL
+========================================================= */
+
+function saveAnimal(event) {
+
+    event.preventDefault();
+
+
+    const id =
+        document.getElementById("editId").value;
+
+
+    const data = {
+
+        name:
+            document.getElementById("formName").value,
+
+        scientific:
+            document.getElementById("formScientific").value,
+
+        category:
+            document.getElementById("formCategory").value,
+
+        habitat:
+            document.getElementById("formHabitat").value,
+
+        food:
+            document.getElementById("formFood").value,
+
+        emoji:
+            document.getElementById("formEmoji").value
+            || "🐾",
+
+        image:
+            document.getElementById("formImage").value
+            || "https://via.placeholder.com/800x500?text=Animal",
+
+        description:
+            document.getElementById("formDescription").value
+            || "Tidak ada deskripsi.",
+
+    };
+
+
+    if (id) {
+
+        const index =
+            animals.findIndex(
+                a => a.id == id
+            );
+
+        data.id =
+            animals[index].id;
+
+        data.favorite =
+            animals[index].favorite;
+
+        animals[index] =
+            data;
+
+        showToast(
+            "✏️ Data berhasil diperbarui"
+        );
+
+    } else {
+
+        data.id =
+            Date.now();
+
+        data.favorite = false;
+
+        animals.push(data);
+
+        showToast(
+            "✅ Hewan berhasil ditambahkan"
+        );
+
+    }
+
+
+    saveDatabase();
+
+    resetForm();
+
+    renderAnimals();
+    renderTable();
+    updateDashboard();
+
+}
+
+
+/* =========================================================
+   RESET FORM
+========================================================= */
+
+function resetForm() {
+
+    document.getElementById("editId")
+        .value = "";
+
+    document.querySelector("#add form")
+        .reset();
+
+}
+
+
+/* =========================================================
+   EXPORT CSV
+========================================================= */
+
+function exportCSV() {
+
+    let csv =
+        "Nama,Nama Ilmiah,Kategori,Habitat,Makanan\n";
+
+
+    animals.forEach(a => {
+
+        csv +=
+            `"${a.name}","${a.scientific}","${a.category}","${a.habitat}","${a.food}"\n`;
+
+    });
+
+
+    downloadFile(
+        csv,
+        "data-hewan.csv",
+        "text/csv"
+    );
+
+
+    showToast(
+        "📥 CSV berhasil dibuat"
+    );
+
+}
+
+
+/* =========================================================
+   EXPORT JSON
+========================================================= */
+
+function exportJSON() {
+
+    const json =
+        JSON.stringify(
+            animals,
+            null,
+            2
+        );
+
+
+    downloadFile(
+        json,
+        "animalhub-data.json",
+        "application/json"
+    );
+
+
+    showToast(
+        "📤 JSON berhasil dibuat"
+    );
+
+}
+
+
+function downloadFile(
+    content,
+    filename,
+    type
+) {
+
+    const blob =
+        new Blob(
+            [content],
+            {type:type}
+        );
+
+
+    const url =
+        URL.createObjectURL(blob);
+
+
+    const a =
+        document.createElement("a");
+
+
+    a.href = url;
+
+    a.download = filename;
+
+    a.click();
+
+
+    URL.revokeObjectURL(url);
+
+}
+
+
+/* =========================================================
+   RESET DATABASE
+========================================================= */
+
+function resetDatabase() {
+
+    if (
+        !confirm(
+            "Reset semua data ke database awal?"
+        )
+    ) return;
+
+
+    animals =
+        JSON.parse(
+            JSON.stringify(defaultAnimals)
+        );
+
+
+    saveDatabase();
+
+    renderAnimals();
+    renderTable();
+    updateDashboard();
+
+    showToast(
+        "♻️ Database berhasil direset"
+    );
+
+}
+
+
+/* =========================================================
+   QUIZ
+========================================================= */
+
+let quizIndex = 0;
+let quizScore = 0;
+let quizQuestions = [];
+
+
+function startQuiz() {
+
+    quizIndex = 0;
+    quizScore = 0;
+
+    quizQuestions =
+        [...animals]
+        .sort(
+            () => Math.random() - .5
+        )
+        .slice(0,10);
+
+    showQuizQuestion();
+
+}
+
+
+function showQuizQuestion() {
+
+    if (
+        quizIndex >=
+        quizQuestions.length
+    ) {
+
+        finishQuiz();
+
+        return;
+
+    }
+
+
+    const animal =
+        quizQuestions[quizIndex];
+
+
+    document.getElementById("quizNumber")
+        .textContent =
+        quizIndex + 1;
+
+
+    document.getElementById("quizScore")
+        .textContent =
+        quizScore;
+
+
+    document.getElementById("quizAnimal")
+        .textContent =
+        animal.emoji;
+
+
+    document.getElementById("quizQuestion")
+        .textContent =
+        "Hewan apakah ini?";
+
+
+    document.getElementById("quizProgress")
+        .style.width =
+        ((quizIndex / quizQuestions.length)*100)
+        + "%";
+
+
+    let wrong =
+        animals
+        .filter(a => a.id !== animal.id)
+        .sort(() => Math.random()-.5)
+        .slice(0,3);
+
+
+    let options =
+        [...wrong,animal]
+        .sort(() => Math.random()-.5);
+
+
+    const container =
+        document.getElementById("quizOptions");
+
+
+    container.innerHTML =
+        options.map(option => `
+
+            <button
+                class="option"
+                onclick="answerQuiz(${option.id},this)">
+
+                ${option.emoji}
+                ${option.name}
+
+            </button>
+
+        `).join("");
+
+
+    document.getElementById("quizMessage")
+        .textContent = "";
+
+}
+
+
+function answerQuiz(id,button) {
+
+    const correct =
+        quizQuestions[quizIndex];
+
+
+    document.querySelectorAll(".option")
+        .forEach(b => b.disabled = true);
+
+
+    if (id === correct.id) {
+
+        button.classList.add("correct");
+
+        quizScore += 10;
+
+        document.getElementById("quizMessage")
+            .textContent =
+            "✅ Benar! +10 poin";
+
+    } else {
+
+        button.classList.add("wrong");
+
+        document.getElementById("quizMessage")
+            .textContent =
+            "❌ Salah! Jawaban: " +
+            correct.name;
+
+        document.querySelectorAll(".option")
+            .forEach(b => {
+
+                if (
+                    b.textContent.includes(
+                        correct.name
+                    )
+                ) {
+                    b.classList.add("correct");
+                }
+
+            });
+
+    }
+
+
+    document.getElementById("quizScore")
+        .textContent =
+        quizScore;
+
+
+    setTimeout(() => {
+
+        quizIndex++;
+
+        showQuizQuestion();
+
+    },1000);
+
+}
+
+
+function finishQuiz() {
+
+    document.getElementById("quizAnimal")
+        .textContent = "🏆";
+
+    document.getElementById("quizQuestion")
+        .textContent =
+        `Quiz selesai! Skor kamu ${quizScore}.`;
+
+    document.getElementById("quizOptions")
+        .innerHTML = `
+
+        <button
+            class="btn btn-primary"
+            onclick="startQuiz()">
+
+            🔄 Main Lagi
+
+        </button>
+
+    `;
+
+    document.getElementById("quizMessage")
+        .textContent =
+        quizScore >= 70
+        ? "🔥 Hebat! Kamu ahli hewan!"
+        : "👍 Terus belajar dan coba lagi!";
+
+}
+
+
+/* =========================================================
+   MINI GAME
+========================================================= */
+
+let gameScore = 0;
+let gameTime = 30;
+let gameTimer;
+let gameRunning = false;
+
+
+function startGame() {
+
+    clearInterval(gameTimer);
+
+    gameScore = 0;
+    gameTime = 30;
+    gameRunning = true;
+
+
+    document.getElementById("gameScore")
+        .textContent = gameScore;
+
+    document.getElementById("gameTime")
+        .textContent = gameTime;
+
+
+    moveGameAnimal();
+
+
+    gameTimer =
+        setInterval(() => {
+
+            gameTime--;
+
+            document.getElementById("gameTime")
+                .textContent =
+                gameTime;
+
+
+            if (gameTime <= 0) {
+
+                endGame();
+
+            }
+
+        },1000);
+
+}
+
+
+function moveGameAnimal() {
+
+    if (!gameRunning) return;
+
+
+    const animal =
+        document.getElementById("gameAnimal");
+
+
+    const emojis = [
+        "🐯",
+        "🐘",
+        "🦁",
+        "🐊",
+        "🦒",
+        "🐼",
+        "🦅",
+        "🦋",
+        "🐬",
+        "🐵"
+    ];
+
+
+    animal.textContent =
+        emojis[
+            Math.floor(
+                Math.random()*emojis.length
+            )
+        ];
+
+
+    animal.style.display = "block";
+
+
+    const box =
+        document.getElementById("gameBox");
+
+
+    const maxX =
+        box.clientWidth - 70;
+
+    const maxY =
+        box.clientHeight - 80;
+
+
+    animal.style.left =
+        Math.random()*maxX + "px";
+
+    animal.style.top =
+        Math.random()*maxY + "px";
+
+}
+
+
+document.getElementById("gameAnimal")
+    .addEventListener("click", function() {
+
+        if (!gameRunning) return;
+
+
+        gameScore++;
+
+        document.getElementById("gameScore")
+            .textContent =
+            gameScore;
+
+
+        moveGameAnimal();
+
+    });
+
+
+function endGame() {
+
+    clearInterval(gameTimer);
+
+    gameRunning = false;
+
+
+    document.getElementById("gameAnimal")
+        .style.display = "none";
+
+
+    let highScore =
+        Number(
+            localStorage.getItem(
+                "animalHighScore"
+            ) || 0
+        );
+
+
+    if (gameScore > highScore) {
+
+        localStorage.setItem(
+            "animalHighScore",
+            gameScore
+        );
+
+        showToast(
+            "🏆 Rekor baru: " +
+            gameScore
+        );
+
+    } else {
+
+        showToast(
+            "🎮 Game selesai! Skor: " +
+            gameScore
+        );
+
+    }
+
+
+    updateDashboard();
+
+}
+
+
+/* =========================================================
+   CALCULATOR
+========================================================= */
+
+function calculateAge() {
+
+    const type =
+        document.getElementById("calcAnimal")
+        .value;
+
+    const age =
+        Number(
+            document.getElementById("animalAge")
+            .value
+        );
+
+
+    if (!age || age < 1) {
+
+        document.getElementById("calcResult")
+            .textContent =
+            "⚠️ Masukkan usia yang valid.";
+
+        return;
+
+    }
+
+
+    let humanAge;
+
+
+    if (type === "dog") {
+
+        humanAge =
+            age <= 2
+            ? age * 12
+            : 24 + (age - 2) * 5;
+
+    }
+
+    else if (type === "cat") {
+
+        humanAge =
+            age <= 2
+            ? age * 12
+            : 24 + (age - 2) * 4;
+
+    }
+
+    else if (type === "rabbit") {
+
+        humanAge =
+            age * 8;
+
+    }
+
+    else {
+
+        humanAge =
+            age * 3;
+
+    }
+
+
+    document.getElementById("calcResult")
+        .innerHTML =
+        `🐾 Perkiraan usia manusia:
+        <span style="color:#16a34a">
+        ${Math.round(humanAge)} tahun
+        </span>`;
+
+}
+
+
+/* =========================================================
+   CLOCK
+========================================================= */
+
+function updateClock() {
+
+    const now =
+        new Date();
+
+
+    document.getElementById("clock")
+        .textContent =
+        now.toLocaleTimeString(
+            "id-ID"
+        );
+
+}
+
+
+setInterval(
+    updateClock,
+    1000
+);
+
+updateClock();
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+let toastTimer;
+
+
+function showToast(message) {
+
+    const toast =
+        document.getElementById("toast");
+
+
+    toast.textContent =
+        message;
+
+
+    toast.classList.add("show");
+
+
+    clearTimeout(toastTimer);
+
+
+    toastTimer =
+        setTimeout(() => {
+
+            toast.classList.remove("show");
+
+        },2500);
+
+}
+
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+if (
+    localStorage.getItem("animalHubDark")
+    === "true"
+) {
+
+    document.body.classList.add("dark");
+
+}
+
+
+renderAnimals();
+
+renderTable();
+
+updateDashboard();
+
+</script>
+
+</body>
+</html>
